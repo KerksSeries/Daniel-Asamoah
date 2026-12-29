@@ -112,6 +112,45 @@ a.btn,button{background:linear-gradient(100deg,#3a36d6,#c0338a);color:#fff}
 
 @font-face{font-family:MVSans;src:url("mvsans.ttf"),url("mvsans.otf");font-display:swap}
 .logo,.hero h1,h2{font-family:MVSans,'Plus Jakarta Sans',sans-serif}
+
+section:has(#daily){background:linear-gradient(130deg,#2b2382,#3a36d6,#c0338a,#0e8f9e,#2b2382);background-size:300% 300%;animation:flow 12s ease infinite;color:#fff}
+section:has(#daily) h2{color:#fff}
+@keyframes flow{50%{background-position:100% 50%}}
+.face{width:170px;height:170px;border-color:#fff;animation:alive 4s ease-in-out infinite}
+@keyframes alive{0%,100%{transform:translateY(0) scale(1);box-shadow:0 0 0 0 #5fe3df}50%{transform:translateY(-10px) scale(1.05);box-shadow:0 0 0 14px #5fe3df44}}
+#daily{background:#fff;color:#2b2382;padding:20px;border-radius:18px;animation:rise 1.2s .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+section:has(#daily) button{background:#fff;color:#2b2382}
+@media(prefers-reduced-motion:reduce){section:has(#daily),.face,#daily{animation:none}}
+
+section:has(.face){background:linear-gradient(120deg,#3a36d6,#c0338a,#0f9fb0,#3a36d6);background-size:300% 300%;animation:flow 12s ease infinite;color:#fff}
+.qh{color:#fff}
+.face{width:170px;height:170px;border-color:#fff;animation:alive 4s ease-in-out infinite}
+#daily{background:#fff;color:#2b2382;padding:20px;border-radius:18px;animation:rise 1.2s ease .3s both}
+@keyframes flow{50%{background-position:100% 50%}}
+@keyframes alive{0%,100%{transform:translateY(0) scale(1);box-shadow:0 0 0 0 #5fe3df}50%{transform:translateY(-10px) scale(1.04);box-shadow:0 0 30px 8px #ff9ed2}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media(prefers-reduced-motion:reduce){section:has(.face),.face,#daily{animation:none}}
+
+section:has(#daily){background:linear-gradient(120deg,#3a36d6,#c0338a,#0d8fa8,#3a36d6);background-size:300% 300%;animation:flow 10s ease infinite;color:#fff}
+section:has(#daily) h2{color:#fff}
+@keyframes flow{50%{background-position:100% 50%}}
+.face{width:170px;height:170px;border-color:#fff;animation:live 4s ease-in-out infinite}
+@keyframes live{50%{transform:translateY(-8px) scale(1.05);box-shadow:0 0 30px 8px #5fe3df}}
+#daily{background:#fff;color:#2b2382;padding:18px;border-radius:16px}
+@media(prefers-reduced-motion:reduce){.face,section:has(#daily){animation:none}}
+
+nav,footer{background:linear-gradient(120deg,#3a36d6,#c0338a,#0d8fa8,#3a36d6);background-size:300% 300%;animation:flow 10s ease infinite}
+#about{animation:glow 3s ease-in-out infinite;margin:14px}
+@keyframes glow{0%,100%{box-shadow:0 0 8px #5fe3df}50%{box-shadow:0 0 34px 8px #5fe3df}}
+@media(prefers-reduced-motion:reduce){nav,footer,#about{animation:none}}
+
+section#bible,section#data{background:linear-gradient(120deg,#3a36d6,#c0338a,#0d8fa8,#3a36d6);background-size:300% 300%;animation:flow 10s ease infinite;color:#fff}
+#bible h2,#data h2{color:#fff}
+#bible input,#data input,#data select{background:#fff;color:#1f1b4d;border:0}
+#bible button,#data button,#data a.btn{background:#fff;color:#2b2382}
+#verses:not(:empty){background:#fff;color:#1f1b4d;padding:6px 16px;border-radius:16px}
+@media(prefers-reduced-motion:reduce){section#bible,section#data{animation:none}}
 </style>
 <meta name="description" content="Daniel Asamoah, Christian author and songwriter. Order The Word And You: The Hidden Truth Within, search the Bible and read a daily message.">
 <meta property="og:title" content="Daniel Asamoah | The Word And You">
@@ -124,11 +163,11 @@ a.btn,button{background:linear-gradient(100deg,#3a36d6,#c0338a);color:#fff}
 <meta name="theme-color" content="#2b2382">
 </head>
 <body>
-<nav><span class="logo"><img src="logo.png" alt="" height="44"> Kerks Publication</span><details id="menu"><summary>☰ Menu</summary><div><a href="#home">Home</a><a href="#about">About</a><a href="#books">Books</a><a href="#videos">Videos</a><a href="#data">Data</a><a href="#videos">Videos</a><a href="#data">Data</a><a href="#prayer">Prayer</a><a href="#bible">Bible</a><a href="#quiz">Quiz</a><a href="#chat">Ask</a><a href="#download">Download</a></div></details></nav>
+<nav><span class="logo"><img src="logo.png" alt="" height="44"> Kerks Publication</span><details id="menu"><summary>☰ Menu</summary><div><a href="#home">Home</a><a href="#about">About</a><a href="#books">Books</a><a href="#videos">Videos</a><a href="#data">Data</a><a href="#prayer">Prayer</a><a href="#bible">Bible</a><a href="#quiz">Quiz</a><a href="#chat">Ask</a><a href="#download">Download</a></div></details></nav>
 <div class="hero" id="home"><h1>Daniel<br>Asamoah</h1><a class="btn" href="#about">Discover my journey</a><img src="author.jpg" alt="Daniel Asamoah"></div>
-<div class="dark"><img src="mockup.jpg" alt="The Word And You, front and back covers" style="width:100%;max-width:640px;border-radius:12px"><h2>The Word And You</h2><p>The Hidden Truth Within</p><img class="wide" src="books.jpg" alt="Front and back cover"><img class="wide" src="books2.jpg" alt="Front and back of the book"><p>What if the most powerful truth in the universe is already speaking through you?</p><a class="btn" href="#books">Order the book</a></div>
+<div class="dark"><h2>The Word And You</h2><p>The Hidden Truth Within</p><img class="wide" src="books.jpg" alt="Front and back cover"><img class="wide" src="books2.jpg" alt="Front and back of the book"><p>What if the most powerful truth in the universe is already speaking through you?</p><a class="btn" href="#books">Order the book</a></div>
 <div class="strip"><span>Coming soon</span><span>Kerks Publication</span><span>Daily message</span><span>Bible search</span></div>
-<section><h2>Quote of the day</h2><img class="face" src="quote.jpg" alt="Daniel Asamoah"><p id="daily"></p><button id="sd">Share this message</button></section>
+<section><h2 class="qh">Quote of the day</h2><img class="face" src="quote.jpg" alt="Daniel Asamoah"><p id="daily"></p><button id="sd">Share this message</button></section>
 
 <section id="books"><h2>Featured books</h2><div id="shelf"></div><p>What if the most powerful truth in the universe is already speaking through you? Discover how your voice, thoughts and faith shape your reality.</p><p>Tap the button to order. We arrange payment and send your book on WhatsApp.</p></section>
 
@@ -167,7 +206,7 @@ a.btn,button{background:linear-gradient(100deg,#3a36d6,#c0338a);color:#fff}
 <form id="cf"><input id="msg" aria-label="Your question" placeholder="Your question"><button>Send</button></form></section>
 
 <section id="install"><h2>Keep us on your phone</h2><p>iPhone: in Safari tap Share, then Add to Home Screen.<br>Android: in Chrome tap ⋮, then Add to Home screen.</p></section>
-<dialog id="pop"><h2>🎉 Congratulations, Daniel Asamoah!</h2><p>Welcome to my first website. My book, The Word And You, is launching soon.</p><button id="party">Celebrate with sound 🔊</button> <button id="close">Enter site</button></dialog>
+<dialog id="pop"><h2>🎉 Congratulations, Daniel Asamoah!</h2><p>Welcome to my first website. My book, The Word And You, is launching soon.</p><button id="party">Celebrate again 🔊</button> <button id="close">Enter site</button></dialog>
 <footer><p><button id="share">Share this website</button></p><p>Privacy: orders, prayer requests and chats go through WhatsApp. Bible searches are sent to bible-api.com.</p><p>Follow Daniel Asamoah</p><p><a class="btn" style="margin:4px" href="https://www.instagram.com/kerks_city" target="_blank" rel="noopener">Instagram</a><a class="btn" style="margin:4px" href="https://youtube.com/@yawtechstudios" target="_blank" rel="noopener">YouTube</a><a class="btn" style="margin:4px" href="https://www.linkedin.com/in/daniel-asamoah-07483a324" target="_blank" rel="noopener">LinkedIn</a><a class="btn" style="margin:4px" href="https://snapchat.com/t/23zPf983" target="_blank" rel="noopener">Snapchat</a><a class="btn" style="margin:4px" href="https://www.tiktok.com/@moves616" target="_blank" rel="noopener">TikTok</a></p>© 2026 Kerks Publication</footer>
 <a class="chat" href="#chat">Chat</a>
 
@@ -308,8 +347,7 @@ function confetti() {
     $("pop").append(b); setTimeout(() => b.remove(), 4500);
   }
 }
-function fanfare() {
-  const A = window.AudioContext || window.webkitAudioContext, ac = new A();
+function fanfare(ac = new (window.AudioContext || window.webkitAudioContext)()) {
   [523,659,784,1047].forEach((f,i) => {
     const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i*0.18;
     o.type = "triangle"; o.frequency.value = f;
@@ -321,7 +359,17 @@ $("party").onclick = () => { confetti(); fanfare(); };
 $("close").onclick = () => $("pop").close();
 let seen = false;
 try { seen = sessionStorage.getItem("seen"); sessionStorage.setItem("seen","1"); } catch {}
-if (!seen) { $("pop").showModal(); confetti(); }
+if (!seen) {
+  $("pop").showModal(); confetti();
+  // Play at once if the phone allows it, otherwise on the first touch
+  const ac = new (window.AudioContext || window.webkitAudioContext)();
+  let played = false;
+  const events = ["pointerup","touchend","keydown"];
+  const play = () => { if (played) return; played = true; fanfare(ac); events.forEach(e => removeEventListener(e, first, true)); };
+  const first = e => { if (e.target.id !== "party") ac.resume().then(play); };
+  if (ac.state === "running") play();
+  else events.forEach(e => addEventListener(e, first, true));
+}
 </script>
 </body>
 </html>
