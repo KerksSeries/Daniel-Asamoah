@@ -158,6 +158,9 @@ section#bible,section#data{background:linear-gradient(120deg,#3a36d6,#c0338a,#0d
 .hero{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.logo img,.hero img,#about img{animation:none}}
 .logo img{border:3px solid #fff;border-radius:50%;animation:live 4s ease-in-out infinite}
+#log{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto;background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;text-align:left}
+#log p{margin:0;padding:9px 14px;border-radius:16px;max-width:85%;background:#e8ecff;color:#1f1b4d;align-self:flex-start;overflow-wrap:anywhere}
+#log p.me{align-self:flex-end;background:#3a36d6;color:#fff}
 </style>
 <meta name="description" content="Daniel Asamoah, Christian author and songwriter. Order The Word And You: The Hidden Truth Within, search the Bible and read a daily message.">
 <meta property="og:title" content="Daniel Asamoah | The Word And You">
@@ -209,7 +212,7 @@ section#bible,section#data{background:linear-gradient(120deg,#3a36d6,#c0338a,#0d
 
 <section id="community"><h2>Chat with us</h2><p><a class="btn" href="https://whatsapp.com/channel/0029VbCyC0yDjiOh0EnJet2q" target="_blank" rel="noopener">Follow my WhatsApp channel</a></p><p>Book news and daily encouragement on WhatsApp.</p><a class="btn" id="wa" href="#">Chat on WhatsApp</a></section>
 
-<section id="chat"><h2>Ask questions</h2><div id="log" aria-live="polite"><p>Hello! Ask me about books, payment, downloads or WhatsApp.</p></div>
+<section id="chat"><h2>Ask about Daniel</h2><div id="log" aria-live="polite"><p>Hello! Ask me anything about Daniel Asamoah.</p></div>
 <form id="cf"><input id="msg" aria-label="Your question" placeholder="Your question"><button>Send</button></form></section>
 
 <section id="install"><h2>Keep us on your phone</h2><p>iPhone: in Safari tap Share, then Add to Home Screen.<br>Android: in Chrome tap ⋮, then Add to Home screen.</p></section>
@@ -309,17 +312,47 @@ function show(){
 }
 show();
 
-$("cf").onsubmit = e => {
-  e.preventDefault();
-  const m=$("msg").value.trim(); if(!m) return;
-  let a="Please ask us in the WhatsApp group.";
-  if(/pay|price|buy|momo/i.test(m)) a="Tap Order on WhatsApp and we will tell you the price and how to pay.";
-  else if(/download/i.test(m)) a="After you pay, we send your book on WhatsApp.";
-  else if(/book|author/i.test(m)) a="The Word And You: The Hidden Truth Within, by Daniel Asamoah.";
-  else if(/whatsapp|group/i.test(m)) a="Use the Chat on WhatsApp button above.";
-  add($("log"),"You: "+m); add($("log"),"Assistant: "+a);
-  $("msg").value=""; $("log").scrollTop=$("log").scrollHeight;
-};
+const WA = "Please ask me directly on WhatsApp: https://wa.me/" + ORDER_NUMBER;
+const FACTS = [
+ [/who|about|daniel|yourself/i, "Daniel Asamoah is a Christian songwriter, author, content creator and tech entrepreneur, passionate about spreading the Gospel and inspiring lives."],
+ [/price|cost|how much/i, "For the current price, " + WA],
+ [/order|buy|pay|get the book/i, "Tap Order on WhatsApp in the books section. We arrange payment there."],
+ [/book|word and you|wrote|written/i, "His book is The Word And You: The Hidden Truth Within, published by Kerks Publication. It explores the Word, faith and the human spirit."],
+ [/publish|kerks publication/i, "Kerks Publication is the publisher of The Word And You."],
+ [/song|music/i, "Daniel is a Christian songwriter. " + WA],
+ [/youtube|video|channel/i, "Watch his videos in the Videos section or at youtube.com/@yawtechstudios"],
+ [/data|bundle|mtn|telecel|airtel/i, "Kerks Net offers affordable data. Visit https://buygh.link/5741 or use the data form on this site."],
+ [/instagram|tiktok|linkedin|snap|social|follow/i, "Find the social media buttons at the bottom of the page."],
+ [/pray/i, "Use the Prayer request section to send your request on WhatsApp."],
+ [/contact|number|whatsapp|call|reach/i, WA],
+ [/^\s*(hi|hello|hey|good)/i, "Hello! Ask me about Daniel, his book, songs, videos or data bundles."]
+];
+function bubble(text, who) {
+  const p = document.createElement("p");
+  p.className = who; p.textContent = text; $("log").append(p);
+  $("log").scrollTop = $("log").scrollHeight; return p;
+}
+FACTS.push([/thank/i, "You’re welcome! Is there anything else you’d like to know?"], [/bye/i, "Goodbye, and God bless you!"], [/how are you/i, "I’m here and ready to help. What would you like to know about Daniel?"]);
+function ask(m) {
+  const hit = FACTS.find(f => f[0].test(m));
+  bubble(m, "me");
+  const reply = hit ? hit[1] : "I don’t know that one yet. " + WA;
+  const t = bubble("Typing…", "bot");
+  setTimeout(() => {
+    t.textContent = "";
+    reply.split(/(https:\/\/[^\s]+)/).forEach((part, i) => {
+      if (i % 2) { const a = document.createElement("a"); a.href = a.textContent = part; a.target = "_blank"; a.rel = "noopener"; t.append(a); }
+      else t.append(part);
+    });
+    $("log").scrollTop = $("log").scrollHeight;
+  }, 700);
+}
+$("cf").onsubmit = e => { e.preventDefault(); const m = $("msg").value.trim(); if (m) ask(m); $("msg").value = ""; };
+["Who is Daniel?", "His book", "Buy data", "Contact"].forEach(q => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = q; b.style.margin = "4px"; b.onclick = () => ask(q);
+  $("log").before(b);
+});
 $("share").onclick = async () => {
   try {
     if (navigator.share) await navigator.share({ title: document.title, url: location.href });
