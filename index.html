@@ -76,6 +76,42 @@ nav .logo{width:auto;margin:0;font-size:18px;display:flex;align-items:center;gap
 .wide{display:block;width:100%;max-width:640px;margin:12px auto;border-radius:12px}
 [hidden]{display:none!important}
 .yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-bottom:14px}
+
+body{background:#fff;color:#1c1b4a}
+h2{color:#2b2288}
+nav,footer{background:#2b2288}nav a,.logo,#menu summary{color:#fff}#menu div{background:#2b2288}
+.hero{background:radial-gradient(circle at 15% 25%,#ffc7e3,transparent 55%),radial-gradient(circle at 90% 15%,#7ee0ee,transparent 55%),radial-gradient(circle at 75% 75%,#8f9cf0,transparent 60%),#eef4fb;color:#1c1b4a}
+.hero h1{color:#2b2288}
+.dark{background:linear-gradient(160deg,#e9f6fc,#ffd9ec 45%,#bfeef5);color:#1c1b4a}.dark h2{color:#2b2288}.dark a.btn{background:#3b36d9;color:#fff}
+.strip{background:linear-gradient(90deg,#3b36d9,#2b2288);color:#fff}
+section,section:nth-of-type(odd){max-width:none;padding:44px max(20px,calc(50% - 360px));background:radial-gradient(circle at 0 0,#ffd3e9,transparent 55%),radial-gradient(circle at 100% 100%,#c4f1f6,transparent 60%),#f4f7fd}
+section:nth-of-type(even){background:radial-gradient(circle at 100% 0,#ffd3e9,transparent 55%),radial-gradient(circle at 0 100%,#cdd3fb,transparent 60%),#fff}
+section#about{margin:0;border-radius:0;color:#fff;background:linear-gradient(155deg,transparent 58%,rgba(99,224,224,.55) 58.3%,rgba(99,224,224,.55) 70%,transparent 70.3%),linear-gradient(155deg,#3b36d9 45%,#2b2288 45.3%)}
+section#about h2{color:#fff}
+a.btn,button{background:linear-gradient(90deg,#3b36d9,#2b2288);color:#fff}
+footer a.btn{background:#63e0e0;color:#1c1b4a}
+.face{border-color:#3b36d9}
+
+body{background:#fff;color:#1f1b4d}
+nav,#menu div,footer{background:#2b2382}nav a,.logo,#menu summary{color:#fff}
+.hero{background:radial-gradient(at 80% 10%,#6fdcee 0,transparent 55%),radial-gradient(at 15% 45%,#8a8ff0 0,transparent 55%),radial-gradient(at 85% 85%,#ffb3dc 0,transparent 55%),#eef4fb;color:#2b2382}
+.hero h1{color:#2b2382}
+section,section:nth-of-type(odd){max-width:none;padding:44px max(20px,calc(50% - 360px));background:linear-gradient(150deg,#ffffff 20%,#d8f6fb 60%,#ffdcef)}
+section:nth-of-type(even){background:linear-gradient(210deg,#ffffff 20%,#e3e4ff 60%,#ffdcef)}
+.dark,#about{background:linear-gradient(155deg,#3a36d6 0 45%,#2b2382 45% 78%,#5fe3df 78%);color:#fff;border-radius:0}
+h2{color:#2b2382}.dark h2,#about h2{color:#fff}#about p{background:#2b2382cc;padding:14px;border-radius:12px}
+a.btn,button{background:linear-gradient(100deg,#3a36d6,#c0338a);color:#fff}
+.dark a.btn,footer a.btn{background:#fff;color:#2b2382}
+.strip{background:#5fe3df;color:#2b2382}
+.cover{background:#3a36d6}
+#pop{border:0;border-radius:20px;padding:28px 22px;max-width:330px;text-align:center;background:linear-gradient(160deg,#e3f9fc,#ffdcef);color:#2b2382}
+#pop::backdrop{background:#1b1650cc}
+.bit{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.bit{display:none}}
+
+@font-face{font-family:MVSans;src:url("mvsans.ttf"),url("mvsans.otf");font-display:swap}
+.logo,.hero h1,h2{font-family:MVSans,'Plus Jakarta Sans',sans-serif}
 </style>
 <meta name="description" content="Daniel Asamoah, Christian author and songwriter. Order The Word And You: The Hidden Truth Within, search the Bible and read a daily message.">
 <meta property="og:title" content="Daniel Asamoah | The Word And You">
@@ -83,6 +119,9 @@ nav .logo{width:auto;margin:0;font-size:18px;display:flex;align-items:center;gap
 <meta property="og:image" content="https://daniel-asamoah.netlify.app/books.jpg">
 <meta property="og:url" content="https://daniel-asamoah.netlify.app/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "The Word And You: The Hidden Truth Within", "image": "https://daniel-asamoah.netlify.app/cover.jpg", "author": {"@type": "Person", "name": "Daniel Asamoah", "url": "https://daniel-asamoah.netlify.app/", "sameAs": ["https://www.instagram.com/kerks_city", "https://youtube.com/@yawtechstudios", "https://www.linkedin.com/in/daniel-asamoah-07483a324", "https://www.tiktok.com/@moves616"]}, "publisher": {"@type": "Organization", "name": "Kerks Publication"}}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#2b2382">
 </head>
 <body>
 <nav><span class="logo"><img src="logo.png" alt="" height="44"> Kerks Publication</span><details id="menu"><summary>☰ Menu</summary><div><a href="#home">Home</a><a href="#about">About</a><a href="#books">Books</a><a href="#videos">Videos</a><a href="#data">Data</a><a href="#videos">Videos</a><a href="#data">Data</a><a href="#prayer">Prayer</a><a href="#bible">Bible</a><a href="#quiz">Quiz</a><a href="#chat">Ask</a><a href="#download">Download</a></div></details></nav>
@@ -96,7 +135,6 @@ nav .logo{width:auto;margin:0;font-size:18px;display:flex;align-items:center;gap
 <section id="download"><h2>Download book</h2><p id="dlmsg">The download is coming soon.</p><a class="btn" id="dl" href="book.pdf" download hidden>Download PDF</a></section>
 
 <section id="videos"><h2>My YouTube videos</h2>
-<iframe class="yt" src="https://www.youtube.com/embed/videoseries?list=UUp6KlssiRxFbIZe4jX--sJw" title="Latest videos from Yaw tech Studios" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
 <div id="picks"></div>
 <a class="btn" href="https://www.youtube.com/@yawtechstudios/videos" target="_blank" rel="noopener">See all videos on YouTube</a></section>
 
@@ -128,6 +166,8 @@ nav .logo{width:auto;margin:0;font-size:18px;display:flex;align-items:center;gap
 <section id="chat"><h2>Ask questions</h2><div id="log" aria-live="polite"><p>Hello! Ask me about books, payment, downloads or WhatsApp.</p></div>
 <form id="cf"><input id="msg" aria-label="Your question" placeholder="Your question"><button>Send</button></form></section>
 
+<section id="install"><h2>Keep us on your phone</h2><p>iPhone: in Safari tap Share, then Add to Home Screen.<br>Android: in Chrome tap ⋮, then Add to Home screen.</p></section>
+<dialog id="pop"><h2>🎉 Congratulations, Daniel Asamoah!</h2><p>Welcome to my first website. My book, The Word And You, is launching soon.</p><button id="party">Celebrate with sound 🔊</button> <button id="close">Enter site</button></dialog>
 <footer><p><button id="share">Share this website</button></p><p>Privacy: orders, prayer requests and chats go through WhatsApp. Bible searches are sent to bible-api.com.</p><p>Follow Daniel Asamoah</p><p><a class="btn" style="margin:4px" href="https://www.instagram.com/kerks_city" target="_blank" rel="noopener">Instagram</a><a class="btn" style="margin:4px" href="https://youtube.com/@yawtechstudios" target="_blank" rel="noopener">YouTube</a><a class="btn" style="margin:4px" href="https://www.linkedin.com/in/daniel-asamoah-07483a324" target="_blank" rel="noopener">LinkedIn</a><a class="btn" style="margin:4px" href="https://snapchat.com/t/23zPf983" target="_blank" rel="noopener">Snapchat</a><a class="btn" style="margin:4px" href="https://www.tiktok.com/@moves616" target="_blank" rel="noopener">TikTok</a></p>© 2026 Kerks Publication</footer>
 <a class="chat" href="#chat">Chat</a>
 
@@ -259,7 +299,29 @@ TOP_VIDEOS.forEach(u => {
   f.className = "yt"; f.src = "https://www.youtube.com/embed/" + id; f.title = "Popular video"; f.allowFullscreen = true; f.loading = "lazy";
   $("picks").append(f);
 });
+function confetti() {
+  const c = ["#3a36d6","#5fe3df","#ff7ac0","#ffd60a"];
+  for (let i = 0; i < 90; i++) {
+    const b = document.createElement("i");
+    b.className = "bit";
+    b.style.cssText = "left:" + Math.random()*100 + "%;background:" + c[i%4] + ";animation-delay:" + Math.random() + "s";
+    $("pop").append(b); setTimeout(() => b.remove(), 4500);
+  }
+}
+function fanfare() {
+  const A = window.AudioContext || window.webkitAudioContext, ac = new A();
+  [523,659,784,1047].forEach((f,i) => {
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i*0.18;
+    o.type = "triangle"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t+0.6);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.6);
+  });
+}
+$("party").onclick = () => { confetti(); fanfare(); };
+$("close").onclick = () => $("pop").close();
+let seen = false;
+try { seen = sessionStorage.getItem("seen"); sessionStorage.setItem("seen","1"); } catch {}
+if (!seen) { $("pop").showModal(); confetti(); }
 </script>
 </body>
 </html>
-<script>document.querySelectorAll('img[alt*="front and back covers"]').forEach(e=>e.remove())</script>
