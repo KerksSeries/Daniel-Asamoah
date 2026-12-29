@@ -75,6 +75,7 @@ nav .logo{width:auto;margin:0;font-size:18px;display:flex;align-items:center;gap
 #daily{font-size:20px;font-weight:600}
 .wide{display:block;width:100%;max-width:640px;margin:12px auto;border-radius:12px}
 [hidden]{display:none!important}
+.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-bottom:14px}
 </style>
 <meta name="description" content="Daniel Asamoah, Christian author and songwriter. Order The Word And You: The Hidden Truth Within, search the Bible and read a daily message.">
 <meta property="og:title" content="Daniel Asamoah | The Word And You">
@@ -84,7 +85,7 @@ nav .logo{width:auto;margin:0;font-size:18px;display:flex;align-items:center;gap
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "The Word And You: The Hidden Truth Within", "image": "https://daniel-asamoah.netlify.app/cover.jpg", "author": {"@type": "Person", "name": "Daniel Asamoah", "url": "https://daniel-asamoah.netlify.app/", "sameAs": ["https://www.instagram.com/kerks_city", "https://youtube.com/@yawtechstudios", "https://www.linkedin.com/in/daniel-asamoah-07483a324", "https://www.tiktok.com/@moves616"]}, "publisher": {"@type": "Organization", "name": "Kerks Publication"}}</script>
 </head>
 <body>
-<nav><span class="logo"><img src="logo.png" alt="" height="44"> Kerks Publication</span><details id="menu"><summary>☰ Menu</summary><div><a href="#home">Home</a><a href="#about">About</a><a href="#books">Books</a><a href="#data">Data</a><a href="#data">Data</a><a href="#prayer">Prayer</a><a href="#bible">Bible</a><a href="#quiz">Quiz</a><a href="#chat">Ask</a><a href="#download">Download</a></div></details></nav>
+<nav><span class="logo"><img src="logo.png" alt="" height="44"> Kerks Publication</span><details id="menu"><summary>☰ Menu</summary><div><a href="#home">Home</a><a href="#about">About</a><a href="#books">Books</a><a href="#videos">Videos</a><a href="#data">Data</a><a href="#videos">Videos</a><a href="#data">Data</a><a href="#prayer">Prayer</a><a href="#bible">Bible</a><a href="#quiz">Quiz</a><a href="#chat">Ask</a><a href="#download">Download</a></div></details></nav>
 <div class="hero" id="home"><h1>Daniel<br>Asamoah</h1><a class="btn" href="#about">Discover my journey</a><img src="author.jpg" alt="Daniel Asamoah"></div>
 <div class="dark"><img src="mockup.jpg" alt="The Word And You, front and back covers" style="width:100%;max-width:640px;border-radius:12px"><h2>The Word And You</h2><p>The Hidden Truth Within</p><img class="wide" src="books.jpg" alt="Front and back cover"><img class="wide" src="books2.jpg" alt="Front and back of the book"><p>What if the most powerful truth in the universe is already speaking through you?</p><a class="btn" href="#books">Order the book</a></div>
 <div class="strip"><span>Coming soon</span><span>Kerks Publication</span><span>Daily message</span><span>Bible search</span></div>
@@ -94,7 +95,12 @@ nav .logo{width:auto;margin:0;font-size:18px;display:flex;align-items:center;gap
 
 <section id="download"><h2>Download book</h2><p id="dlmsg">The download is coming soon.</p><a class="btn" id="dl" href="book.pdf" download hidden>Download PDF</a></section>
 
-<section id="data"><h2>Kerks Net data bundles</h2>
+<section id="videos"><h2>My YouTube videos</h2>
+<iframe class="yt" src="https://www.youtube.com/embed/videoseries?list=UUp6KlssiRxFbIZe4jX--sJw" title="Latest videos from Yaw tech Studios" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+<div id="picks"></div>
+<a class="btn" href="https://www.youtube.com/@yawtechstudios/videos" target="_blank" rel="noopener">See all videos on YouTube</a></section>
+
+<section id="data"><h2>Kerks Net data bundles</h2><p><a class="btn" href="https://buygh.link/5741" target="_blank" rel="noopener">Buy data online</a></p><p>Or order on WhatsApp:</p>
 <form id="df" class="stack"><select id="net" aria-label="Network"><option>MTN</option><option>Telecel</option><option>AirtelTigo</option></select>
 <input id="size" required aria-label="Bundle size" placeholder="Bundle size, e.g. 5GB">
 <input id="phone" required type="tel" aria-label="Number to receive data" placeholder="Number to receive data">
@@ -117,7 +123,7 @@ nav .logo{width:auto;margin:0;font-size:18px;display:flex;align-items:center;gap
 <section id="about"><h2>About the author</h2><img class="pic" src="author.jpg" alt="Daniel Asamoah">
 <p><strong>Daniel Asamoah</strong>. A Christian songwriter, author, content creator and tech entrepreneur passionate about spreading the Gospel, inspiring lives, sharing knowledge, exploring technology and providing affordable data services. Faith, Creativity, Innovation and Impact!</p></section>
 
-<section id="community"><h2>Chat with us</h2><p>Book news and daily encouragement on WhatsApp.</p><a class="btn" id="wa" href="#">Chat on WhatsApp</a></section>
+<section id="community"><h2>Chat with us</h2><p><a class="btn" href="https://whatsapp.com/channel/0029VbCyC0yDjiOh0EnJet2q" target="_blank" rel="noopener">Follow my WhatsApp channel</a></p><p>Book news and daily encouragement on WhatsApp.</p><a class="btn" id="wa" href="#">Chat on WhatsApp</a></section>
 
 <section id="chat"><h2>Ask questions</h2><div id="log" aria-live="polite"><p>Hello! Ask me about books, payment, downloads or WhatsApp.</p></div>
 <form id="cf"><input id="msg" aria-label="Your question" placeholder="Your question"><button>Send</button></form></section>
@@ -149,11 +155,36 @@ if (WHATSAPP_LINK) $("wa").href = WHATSAPP_LINK;
 
 // Type quotes from your book here, each in "quotes" with commas between
 const BOOK_MESSAGES = [
- "What if the most powerful truth in the universe is already speaking through you?",
- "Your voice, thoughts, and faith shape your reality.",
- "Discover how to unlock the hidden truth within yourself.",
- "Overcome limitations and walk boldly in your true purpose.",
- "The Word is active, alive, and waiting to be revealed through you."
+ "Don’t just carry the Bible; let the Bible carry you.",
+ "Faith comes through hearing and understanding the Word of God.",
+ "Faith teaches us to surrender our worries, plans and uncertainties to God.",
+ "Faith is not about having answers to every question.",
+ "Faith must be connected to the truth of God’s Word.",
+ "We must learn to read the Word, meditate on it, understand it, believe it and practise it.",
+ "Our faith should be visible through the way we treat others, the decisions we make and the values we uphold.",
+ "Our relationship with God must be reflected in the way we live.",
+ "We must not allow the standards of the world to determine our character.",
+ "The Word teaches us to love, forgive, show kindness and treat others with fairness.",
+ "A transformed Christian life begins with a transformed mind.",
+ "Our transformation should become visible through our daily conduct.",
+ "We must learn to distinguish between what society celebrates and what God approves.",
+ "Our circumstances may change, but the Word of God remains the same.",
+ "We must not allow our emotions to become greater than our confidence in God’s promises.",
+ "We must not allow fear to make decisions for us.",
+ "A strong spiritual foundation helps you remain firm when circumstances change.",
+ "Prayer keeps us connected to God, while His Word reminds us of His promises and instructions.",
+ "The Word of God is not only for the days when everything is going well.",
+ "We must therefore make the Word of God a priority in our lives.",
+ "God’s Word provides principles that help us make wise decisions.",
+ "Let Scripture shape your values and lifestyle.",
+ "We must prepare ourselves spiritually before temptation arrives.",
+ "The Word of God is not meant to decorate our homes or remain on our shelves.",
+ "Our greatest treasure should not be what we possess but the relationship we have with God.",
+ "We must not allow the distractions of this world to replace our hunger for Scripture.",
+ "Our worship must come from sincere hearts, and our lives must demonstrate obedience to God’s Word.",
+ "Let this message become a turning point in your spiritual journey.",
+ "God’s Word should not be a stranger in your heart.",
+ "Let it guide your thoughts, influence your decisions, correct your mistakes and shape your character."
 ].map(q => "“" + q + "” From The Word And You");
 const verses = [
  "“Thy word is a lamp unto my feet, and a light unto my path.” Psalm 119:105",
@@ -215,6 +246,19 @@ $("pf").onsubmit = e => { e.preventDefault(); send("Prayer request: " + $("need"
 $("sd").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent($("daily").textContent + " " + location.href));
 fetch("book.pdf",{method:"HEAD"}).then(r => { if (r.ok) { $("dl").hidden=false; $("dlmsg").textContent="Tap to download your copy."; } }).catch(()=>{});
 $("menu").onclick = e => { if (e.target.tagName === "A") $("menu").open = false; };
+// Paste your most viewed video links between the brackets, e.g. "https://youtu.be/abc123XYZ_-",
+const TOP_VIDEOS = [
+  "https://youtu.be/daZPJn07oic",
+  "https://youtu.be/Vl_gzqAecKw",
+  "https://youtu.be/c8XKTHoY1Uo"
+];
+TOP_VIDEOS.forEach(u => {
+  const id = (u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/) || [])[1];
+  if (!id) return;
+  const f = document.createElement("iframe");
+  f.className = "yt"; f.src = "https://www.youtube.com/embed/" + id; f.title = "Popular video"; f.allowFullscreen = true; f.loading = "lazy";
+  $("picks").append(f);
+});
 </script>
 </body>
 </html>
