@@ -151,6 +151,13 @@ section#bible,section#data{background:linear-gradient(120deg,#3a36d6,#c0338a,#0d
 #bible button,#data button,#data a.btn{background:#fff;color:#2b2382}
 #verses:not(:empty){background:#fff;color:#1f1b4d;padding:6px 16px;border-radius:16px}
 @media(prefers-reduced-motion:reduce){section#bible,section#data{animation:none}}
+
+.logo img,.hero img,#about img{animation:grow 3s ease-in-out infinite}
+@keyframes grow{0%,100%{transform:scale(1);box-shadow:0 0 6px #5fe3df}50%{transform:scale(1.07);box-shadow:0 0 30px 8px #5fe3df}}
+.logo img{border-radius:50%}
+.hero{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.logo img,.hero img,#about img{animation:none}}
+.logo img{border:3px solid #fff;border-radius:50%;animation:live 4s ease-in-out infinite}
 </style>
 <meta name="description" content="Daniel Asamoah, Christian author and songwriter. Order The Word And You: The Hidden Truth Within, search the Bible and read a daily message.">
 <meta property="og:title" content="Daniel Asamoah | The Word And You">
