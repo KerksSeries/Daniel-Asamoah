@@ -104,11 +104,6 @@ a.btn,button{background:linear-gradient(100deg,#3a36d6,#c0338a);color:#fff}
 .dark a.btn,footer a.btn{background:#fff;color:#2b2382}
 .strip{background:#5fe3df;color:#2b2382}
 .cover{background:#3a36d6}
-#pop{border:0;border-radius:20px;padding:28px 22px;max-width:330px;text-align:center;background:linear-gradient(160deg,#e3f9fc,#ffdcef);color:#2b2382}
-#pop::backdrop{background:#1b1650cc}
-.bit{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall 3s linear forwards}
-@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
-@media(prefers-reduced-motion:reduce){.bit{display:none}}
 
 @font-face{font-family:MVSans;src:url("mvsans.ttf"),url("mvsans.otf");font-display:swap}
 .logo,.hero h1,h2{font-family:MVSans,'Plus Jakarta Sans',sans-serif}
@@ -216,7 +211,6 @@ section#bible,section#data{background:linear-gradient(120deg,#3a36d6,#c0338a,#0d
 <form id="cf"><input id="msg" aria-label="Your question" placeholder="Your question"><button>Send</button></form></section>
 
 <section id="install"><h2>Keep us on your phone</h2><p>iPhone: in Safari tap Share, then Add to Home Screen.<br>Android: in Chrome tap ⋮, then Add to Home screen.</p></section>
-<dialog id="pop"><h2>🎉 Congratulations, Daniel Asamoah!</h2><p>Welcome to my first website. My book, The Word And You, is launching soon.</p><button id="party">Celebrate again 🔊</button> <button id="close">Enter site</button></dialog>
 <footer><p><button id="share">Share this website</button></p><p>Privacy: orders, prayer requests and chats go through WhatsApp. Bible searches are sent to bible-api.com.</p><p>Follow Daniel Asamoah</p><p><a class="btn" style="margin:4px" href="https://www.instagram.com/kerks_city" target="_blank" rel="noopener">Instagram</a><a class="btn" style="margin:4px" href="https://youtube.com/@yawtechstudios" target="_blank" rel="noopener">YouTube</a><a class="btn" style="margin:4px" href="https://www.linkedin.com/in/daniel-asamoah-07483a324" target="_blank" rel="noopener">LinkedIn</a><a class="btn" style="margin:4px" href="https://snapchat.com/t/23zPf983" target="_blank" rel="noopener">Snapchat</a><a class="btn" style="margin:4px" href="https://www.tiktok.com/@moves616" target="_blank" rel="noopener">TikTok</a></p>© 2026 Kerks Publication</footer>
 <a class="chat" href="#chat">Chat</a>
 
@@ -378,38 +372,6 @@ TOP_VIDEOS.forEach(u => {
   f.className = "yt"; f.src = "https://www.youtube.com/embed/" + id; f.title = "Popular video"; f.allowFullscreen = true; f.loading = "lazy";
   $("picks").append(f);
 });
-function confetti() {
-  const c = ["#3a36d6","#5fe3df","#ff7ac0","#ffd60a"];
-  for (let i = 0; i < 90; i++) {
-    const b = document.createElement("i");
-    b.className = "bit";
-    b.style.cssText = "left:" + Math.random()*100 + "%;background:" + c[i%4] + ";animation-delay:" + Math.random() + "s";
-    $("pop").append(b); setTimeout(() => b.remove(), 4500);
-  }
-}
-function fanfare(ac = new (window.AudioContext || window.webkitAudioContext)()) {
-  [523,659,784,1047].forEach((f,i) => {
-    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i*0.18;
-    o.type = "triangle"; o.frequency.value = f;
-    g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t+0.6);
-    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.6);
-  });
-}
-$("party").onclick = () => { confetti(); fanfare(); };
-$("close").onclick = () => $("pop").close();
-let seen = false;
-try { seen = sessionStorage.getItem("seen"); sessionStorage.setItem("seen","1"); } catch {}
-if (!seen) {
-  $("pop").showModal(); confetti();
-  // Play at once if the phone allows it, otherwise on the first touch
-  const ac = new (window.AudioContext || window.webkitAudioContext)();
-  let played = false;
-  const events = ["pointerup","touchend","keydown"];
-  const play = () => { if (played) return; played = true; fanfare(ac); events.forEach(e => removeEventListener(e, first, true)); };
-  const first = e => { if (e.target.id !== "party") ac.resume().then(play); };
-  if (ac.state === "running") play();
-  else events.forEach(e => addEventListener(e, first, true));
-}
 </script>
 </body>
 </html>
